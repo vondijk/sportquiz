@@ -878,6 +878,8 @@
         }
 
         function selectAnswer(selected, correct, clickedBtn) {
+            // Een vraag telt maar één keer: negeer klikken nadat er al geantwoord is of de tijd om is
+            if (document.querySelector('#optionsContainer .option-btn.disabled')) return;
             // Stop timer als die loopt
             if (timer) {
                 clearInterval(timer);
